@@ -1,5 +1,5 @@
 /* Tu Tienda a Domicilio · Vibras Positivas HM
-   Utilidades compartidas: idioma ES/EN, pesos, configuración en el link y fotos reales. */
+   Utilidades compartidas: idioma ES/EN, pesos, API de Netlify y fotos reales. */
 (function (w) {
   'use strict';
 
@@ -57,64 +57,44 @@
     } catch (e) { return null; }
   }
 
-  /* ---------- Planilla de Google -> CSV ---------- */
-  function sheetCsvUrl(u) {
-    u = String(u || '').trim();
-    if (!u) return '';
-    if (/output=csv|tqx=out:csv/.test(u)) return u;
-    var pub = u.match(/docs\.google\.com\/spreadsheets\/d\/e\/([^/]+)/);
-    if (pub) return 'https://docs.google.com/spreadsheets/d/e/' + pub[1] + '/pub?output=csv';
-    var m = u.match(/docs\.google\.com\/spreadsheets\/d\/([^/]+)/);
-    if (m) {
-      var gid = (u.match(/[#&?]gid=(\d+)/) || [])[1];
-      return 'https://docs.google.com/spreadsheets/d/' + m[1] + '/gviz/tq?tqx=out:csv' + (gid ? '&gid=' + gid : '');
-    }
-    return u;
-  }
-  function parseCSV(text) {
-    var rows = [], row = [], cur = '', q = false;
-    for (var i = 0; i < text.length; i++) {
-      var c = text[i];
-      if (q) {
-        if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
-        else cur += c;
-      } else if (c === '"') q = true;
-      else if (c === ',' || c === ';') { row.push(cur); cur = ''; }
-      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
-      else if (c !== '\r') cur += c;
-    }
-    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
-    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
-  }
   function norm(s) {
     return String(s || '').replace(/﻿/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
   }
-  function rowsToProducts(rows) {
-    if (!rows.length) return [];
-    var head = rows[0].map(norm);
-    function col() {
-      for (var i = 0; i < arguments.length; i++) {
-        var k = head.indexOf(arguments[i]);
-        if (k > -1) return k;
-      }
-      return -1;
-    }
-    var cCat = col('categoria', 'category'), cProd = col('producto', 'product', 'nombre'),
-      cPre = col('precio', 'price'), cFoto = col('foto', 'photo', 'imagen'),
-      cCod = col('codigo', 'codigo de barras', 'barcode'), cDisp = col('disponible', 'available', 'hay');
-    return rows.slice(1).map(function (r, i) {
-      var disp = cDisp > -1 ? norm(r[cDisp]) : 'si';
-      return {
-        id: 'p' + i,
-        cat: (cCat > -1 ? r[cCat] : '') || 'Otros',
-        name: (cProd > -1 ? r[cProd] : r[0] || '').trim(),
-        price: num(cPre > -1 ? r[cPre] : r[1]),
-        photo: cFoto > -1 ? String(r[cFoto] || '').trim() : '',
-        code: cCod > -1 ? String(r[cCod] || '').replace(/\D/g, '') : '',
-        ok: !(disp === 'no' || disp === 'agotado' || disp === '0')
-      };
-    }).filter(function (p) { return p.name && p.price > 0; });
+  /* ---------- API (Netlify) ---------- */
+  function api(route, body) {
+    var opt = body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' };
+    return fetch('/api/' + route, opt).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'Respuesta no válida' }; }).then(function (j) {
+        if (!r.ok || !j.ok) throw new Error(j.error || ('Error ' + r.status));
+        return j;
+      });
+    });
   }
+  // A los productos con foto subida les pone la URL de la foto
+  function withPhotos(slug, list) {
+    return (list || []).map(function (p) {
+      var q = {}; for (var k in p) q[k] = p[k];
+      if (p.img) q.photo = '/api/foto?t=' + encodeURIComponent(slug) + '&id=' + encodeURIComponent(p.id) + '&v=' + p.img;
+      return q;
+    });
+  }
+  function slugify(s) {
+    return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  }
+
+  /* ---------- Productos de ejemplo (demo y para arrancar una tienda) ---------- */
+  var DEMO_PRODUCTS = [
+    ['Granos y despensa','Arroz 1 kg',4500],['Granos y despensa','Frijol rojo 500 g',6800],['Granos y despensa','Lenteja 500 g',3900],
+    ['Granos y despensa','Azúcar 1 kg',4600],['Granos y despensa','Panela 500 g',3200],['Granos y despensa','Sal 1 kg',1800],
+    ['Granos y despensa','Pasta espagueti 250 g',2300],['Granos y despensa','Harina para arepa 1 kg',4900],['Granos y despensa','Aceite 1 L',9500],
+    ['Lácteos y huevos','Leche entera 1 L',4200],['Lácteos y huevos','Huevos (cubeta de 30)',16000],['Lácteos y huevos','Queso costeño 500 g',11000],
+    ['Lácteos y huevos','Mantequilla 125 g',3500],
+    ['Bebidas y desayuno','Gaseosa 1,5 L',4500],['Bebidas y desayuno','Agua 600 ml',1500],['Bebidas y desayuno','Café molido 250 g',9800],
+    ['Bebidas y desayuno','Chocolate de mesa 250 g',5800],['Bebidas y desayuno','Pan tajado',5500],['Bebidas y desayuno','Arepas (paquete x5)',3500],
+    ['Frutas y verduras','Plátano verde (unidad)',1200],['Frutas y verduras','Papa (libra)',1500],['Frutas y verduras','Tomate (libra)',2200],
+    ['Frutas y verduras','Cebolla cabezona (libra)',2000],['Frutas y verduras','Yuca (libra)',1400],['Frutas y verduras','Limón (libra)',2500],
+    ['Aseo','Jabón en barra',2800],['Aseo','Papel higiénico x4',6500],['Aseo','Detergente en polvo 500 g',5200]
+  ].map(function (r, i) { return { id: 'd' + i, cat: r[0], name: r[1], price: r[2], photo: '', code: '', img: 0, ok: true }; });
 
   /* ---------- Fotos reales ----------
      1) La foto que el tendero pega en la planilla.
@@ -206,8 +186,8 @@
 
   w.TAD = {
     getLang: getLang, setLang: setLang, applyLang: applyLang, t: t, cop: cop, num: num,
-    encodeCfg: encodeCfg, decodeCfg: decodeCfg, sheetCsvUrl: sheetCsvUrl, parseCSV: parseCSV,
-    rowsToProducts: rowsToProducts, photoFor: photoFor, wikiPhoto: wikiPhoto, esc: esc,
+    encodeCfg: encodeCfg, decodeCfg: decodeCfg, api: api, withPhotos: withPhotos, slugify: slugify,
+    DEMO_PRODUCTS: DEMO_PRODUCTS, photoFor: photoFor, wikiPhoto: wikiPhoto, esc: esc,
     waNumber: waNumber, initials: initials, norm: norm,
     HAROLD_WA: '573117700431'
   };

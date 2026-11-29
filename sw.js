@@ -1,6 +1,6 @@
 /* Tu Tienda a Domicilio · funciona aunque se caiga el internet un rato */
-const CACHE = 'tad-v1';
-const BASE = ['./', 'index.html', 'tienda.html', 'armar.html', 'calculadora.html', 'app.css', 'common.js', 'qrcode.js', 'manifest.json', 'icon-192.png', 'plantilla.csv'];
+const CACHE = 'tad-v2';
+const BASE = ['./', 'index.html', 'tienda.html', 'admin.html', 'calculadora.html', 'app.css', 'common.js', 'qrcode.js', 'manifest.json', 'icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
 });

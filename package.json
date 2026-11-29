@@ -1,0 +1,10 @@
+{
+  "name": "tienda-a-domicilio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Tu Tienda a Domicilio - Vibras Positivas HM",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

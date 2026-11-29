@@ -78,7 +78,7 @@
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#"><b>Tu Tienda a Domicilio</b><small>Vibras Positivas HM</small></a>
-    <nav class="nav"><a href="tienda.html" data-en="Demo">Demo</a><a href="armar.html" data-en="Build it">Armar</a><a href="calculadora.html" data-en="Calculator">Calculadora</a></nav>
+    <nav class="nav"><a href="tienda.html" data-en="Demo">Demo</a><a href="admin.html" data-en="My panel">Mi panel</a><a href="calculadora.html" data-en="Calculator">Calculadora</a></nav>
     <button class="lang-btn" type="button">EN</button>
   </div>
 </header>
@@ -181,10 +181,10 @@ Pago: Efectivo contra entrega · paga con $50.000</div>
       <span class="kicker" style="background:#fff" data-en="One single payment">Un solo pago</span>
       <h2 data-en="We set up your store's app">Te dejamos lista la app de tu tienda</h2>
       <div class="valor" id="precio"></div>
-      <p style="font-weight:800;max-width:560px;margin:0 auto" data-en="We load your products, give you the link, the QR sign and the delivery kit. No monthly fee: the sheet and the app run on free tools.">Te cargamos tus productos, te damos el link, el cartel con QR y el kit de domicilios. Sin mensualidad: la planilla y la app funcionan con herramientas gratuitas.</p>
+      <p style="font-weight:800;max-width:560px;margin:0 auto" data-en="We set up your store, give you the link, your own admin panel with PIN, the QR sign and the delivery kit. No monthly fee.">Te dejamos la tienda montada, te damos el link, tu propio panel con PIN, el cartel con QR y el kit de domicilios. Sin mensualidad.</p>
       <div class="btns" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px">
         <a class="btn btn-rojo" id="ctaPrecio" target="_blank" rel="noopener" data-en="Yes, I want my store's app">Sí, quiero la app de mi tienda</a>
-        <a class="btn btn-claro" href="armar.html" data-en="I'll build it myself">La armo yo mismo</a>
+        <a class="btn btn-claro" href="admin.html" data-en="I already have my store: enter">Ya tengo mi tienda: entrar</a>
       </div>
     </div>
   </div>
@@ -194,11 +194,12 @@ Pago: Efectivo contra entrega · paga con $50.000</div>
   <div class="wrap">
     <h2 data-en="Questions">Preguntas</h2>
     <details><summary data-en="Is it a Play Store app?">¿Es una app de Play Store?</summary><p data-en="No. It is a link that is saved as an icon on the phone. Your customers don't download anything heavy.">No. Es un link que se guarda como ícono en el celular. Tus clientes no descargan nada pesado.</p></details>
-    <details><summary data-en="Do I need a computer?">¿Necesito computador?</summary><p data-en="No. Everything is done from the phone, with your Gmail.">No. Todo se hace desde el celular, con tu Gmail.</p></details>
+    <details><summary data-en="Do I need a computer?">¿Necesito computador?</summary><p data-en="No. You manage everything from your phone, in your store panel.">No. Todo lo manejas desde el celular, en el panel de tu tienda.</p></details>
+    <details><summary data-en="Who changes prices and sold-out items?">¿Quién cambia los precios y los agotados?</summary><p data-en="You, from your own panel with your PIN. Nobody else can touch your store.">Tú, desde tu propio panel con tu PIN. Nadie más puede tocar tu tienda.</p></details>
     <details><summary data-en="Does it charge cards?">¿La app cobra con tarjeta?</summary><p data-en="No. Customers pay as always: cash on delivery or transfer (Nequi, Daviplata, bank).">No. El cliente paga como siempre: efectivo al recibir o transferencia (Nequi, Daviplata, banco).</p></details>
-    <details><summary data-en="How do I change a price?">¿Cómo cambio un precio?</summary><p data-en="In your Google sheet, like in your notebook. The app shows the new price the next time it is opened.">En tu planilla de Google, como en tu cuaderno. La app muestra el precio nuevo la próxima vez que la abran.</p></details>
-    <details><summary data-en="What about the product photos?">¿Y las fotos de los productos?</summary><p data-en="You can paste your own photo. If you write the barcode, the real package photo appears by itself; if not, a photo is found by the product name.">Puedes pegar tu propia foto. Si escribes el código de barras aparece sola la foto real del empaque; si no, se busca una foto por el nombre del producto.</p></details>
-    <details><summary data-en="Is there a monthly fee?">¿Tengo que pagar algo cada mes?</summary><p data-en="No. The app works with free tools (Google Sheets and WhatsApp).">No. La app funciona con herramientas gratuitas (Google Sheets y WhatsApp).</p></details>
+    <details><summary data-en="How do I change a price?">¿Cómo cambio un precio?</summary><p data-en="In your panel: you type the new price on the list and tap Save. Customers see it right away. You can also raise a whole category by %.">En tu panel: escribes el precio nuevo en la lista y tocas Guardar. Tus clientes lo ven de una. También puedes subir toda una categoría en %.</p></details>
+    <details><summary data-en="What about the product photos?">¿Y las fotos de los productos?</summary><p data-en="You take it with your phone camera from the panel. If you write the barcode, the real package photo appears by itself; if not, a photo is found by the product name.">La tomas con la cámara del celular desde el panel. Si escribes el código de barras aparece sola la foto real del empaque; si no, se busca una foto por el nombre del producto.</p></details>
+    <details><summary data-en="Is there a monthly fee?">¿Tengo que pagar algo cada mes?</summary><p data-en="No. One single payment.">No. Es un solo pago.</p></details>
   </div>
 </section>
 
@@ -207,7 +208,7 @@ Pago: Efectivo contra entrega · paga con $50.000</div>
 <footer class="foot">
   <div class="wrap">
     <p><b>Tu Tienda a Domicilio</b> · <span data-en="a Vibras Positivas HM product">un producto de Vibras Positivas HM</span> · Caucasia, Antioquia · WhatsApp 311 770 0431</p>
-    <p style="margin-top:10px;opacity:.75" data-en="Results depend on each store's work. The store app is a web page built with free tools; it is not published in app stores and does not process payments. Google, WhatsApp, Open Food Facts and Wikipedia are trademarks of their owners and are not associated with this product. Photos: Wikipedia / Wikimedia Commons and Open Food Facts (Creative Commons).">Los resultados dependen del trabajo de cada tienda. La app de la tienda es una página web hecha con herramientas gratuitas; no se publica en tiendas de aplicaciones ni procesa pagos. Google, WhatsApp, Open Food Facts y Wikipedia son marcas de sus dueños y no están asociadas a este producto. Fotos: Wikipedia / Wikimedia Commons y Open Food Facts (Creative Commons).</p>
+    <p style="margin-top:10px;opacity:.75" data-en="Results depend on each store's work. The store app is a web page built with free tools; it is not published in app stores and does not process payments. WhatsApp, Open Food Facts and Wikipedia are trademarks of their owners and are not associated with this product. Photos: Wikipedia / Wikimedia Commons and Open Food Facts (Creative Commons).">Los resultados dependen del trabajo de cada tienda. La app de la tienda es una página web hecha con herramientas gratuitas; no se publica en tiendas de aplicaciones ni procesa pagos. WhatsApp, Open Food Facts y Wikipedia son marcas de sus dueños y no están asociadas a este producto. Fotos: Wikipedia / Wikimedia Commons y Open Food Facts (Creative Commons).</p>
   </div>
 </footer>
 

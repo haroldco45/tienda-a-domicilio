@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel Vibras Positivas HM · Tiendas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#23150F">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:#F6EEE4}
+.topbar{background:linear-gradient(90deg,var(--tinta),#4A2418 60%,var(--rojo2))}
+.head{background:linear-gradient(135deg,var(--tinta),#5A2A1B 55%,var(--rojo2));color:#fff;padding:26px 0}
+.head h1{font-size:1.8rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.res{display:none;margin-top:16px}
+.res.on{display:block;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.msg{background:#E7FFDB;border-radius:14px;padding:14px;white-space:pre-wrap;font-size:.92rem;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btns .btn{padding:12px 16px}
+.t-item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px;margin-top:8px;box-shadow:0 4px 14px -10px rgba(0,0,0,.35)}
+.t-item div{flex:1;min-width:0}
+.t-item b{display:block}
+.t-item small{color:var(--gris);font-weight:700}
+.t-item a{font-weight:900;color:var(--rojo);font-size:.88rem;margin-left:8px}
+.err{color:var(--rojo);font-weight:900;margin-top:8px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html"><b>Panel de Harold</b><small>Vibras Positivas HM</small></a><button class="lang-btn" type="button">EN</button></div></header>
+<section class="head"><div class="wrap"><h1 data-en="Create a store">Crear una tienda</h1><p style="opacity:.85;font-weight:700" data-en="Only you have the admin key.">Solo tú tienes la clave de administrador.</p></div></section>
+<main class="wrap" style="padding:18px 18px 60px">
+  <div class="card">
+    <label for="k" style="margin-top:0" data-en="Admin key (ADMIN_KEY in Netlify)">Clave de administrador (ADMIN_KEY de Netlify)</label>
+    <input id="k" class="inp" type="password" autocomplete="current-password">
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <label for="n" style="margin-top:0" data-en="Store name">Nombre de la tienda</label>
+    <input id="n" class="inp" placeholder="Tienda Don Jorge">
+    <div class="row2">
+      <div><label for="t" data-en="Store code (goes in the link)">Código de la tienda (va en el link)</label><input id="t" class="inp" autocapitalize="none" placeholder="tienda-don-jorge"></div>
+      <div><label for="w" data-en="Store owner's WhatsApp">WhatsApp del tendero</label><input id="w" class="inp" inputmode="tel" placeholder="3001234567"></div>
+    </div>
+    <div class="row2">
+      <div><label for="pin" data-en="PIN for the owner">PIN para el tendero</label><input id="pin" class="inp" inputmode="numeric" maxlength="8"></div>
+      <div><label for="b" data-en="Neighborhood and town">Barrio y municipio</label><input id="b" class="inp" placeholder="El Triángulo, Caucasia"></div>
+    </div>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="ej" style="width:20px;height:20px"> <span data-en="Start with sample products (he edits them later)">Arrancar con productos de ejemplo (él los edita después)</span></label>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="re" style="width:20px;height:20px"> <span data-en="The store already exists: only reset its PIN">La tienda ya existe: solo reiniciar su PIN</span></label>
+    <button class="btn btn-rojo btn-block" id="crear" type="button" style="margin-top:16px" data-en="Create store">Crear tienda</button>
+    <div class="err" id="err"></div>
+    <div class="res" id="res">
+      <p style="font-weight:900;margin-bottom:8px" data-en="Send this to the store owner:">Mándale esto al tendero:</p>
+      <div class="msg" id="msg"></div>
+      <div class="btns">
+        <a class="btn btn-verde" id="mandar" target="_blank" rel="noopener" data-en="Send by WhatsApp">Enviar por WhatsApp</a>
+        <a class="btn btn-claro" id="abrirAdmin" target="_blank" rel="noopener" data-en="Open his panel">Abrir su panel</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2 style="font-size:1.3rem" data-en="My stores">Mis tiendas</h2>
+    <button class="btn btn-claro" id="listar" type="button" style="margin-top:8px" data-en="Load list">Cargar lista</button>
+    <div id="lista"></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="common.js"></script>
+<script>
+(function(){
+'use strict';
+var T=TAD.t,esc=TAD.esc,$=function(id){return document.getElementById(id);};
+var KK='tad_adminkey';
+try{$('k').value=localStorage.getItem(KK)||'';}catch(e){}
+$('k').addEventListener('change',function(){try{localStorage.setItem(KK,$('k').value);}catch(e){}});
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},2600);}
+function newPin(){return String(Math.floor(1000+Math.random()*9000));}
+$('pin').value=newPin();
+var slugTouched=false;
+$('t').addEventListener('input',function(){slugTouched=true;});
+$('n').addEventListener('input',function(){if(!slugTouched)$('t').value=TAD.slugify($('n').value);});
+var base=location.origin+location.pathname.replace(/[^/]*$/,'');
+
+$('crear').onclick=function(){
+  var key=$('k').value,t=TAD.slugify($('t').value),w=TAD.waNumber($('w').value),pin=$('pin').value.trim(),reset=$('re').checked;
+  $('err').textContent='';
+  if(!key){$('err').textContent=T('Falta la clave de administrador','Admin key missing');return;}
+  if(!t){$('err').textContent=T('Falta el código de la tienda','Store code missing');return;}
+  if(!reset&&w.length<12){$('err').textContent=T('Revisa el WhatsApp (10 dígitos)','Check the WhatsApp (10 digits)');return;}
+  var body={key:key,t:t,pin:pin,reiniciar:reset,cfg:{n:$('n').value||t,w:w,b:$('b').value,d:0,m:0,r:1}};
+  if($('ej').checked)body.products=TAD.DEMO_PRODUCTS;
+  $('crear').disabled=true;
+  TAD.api('crear',body).then(function(){
+    try{localStorage.setItem(KK,key);}catch(e){}
+    var store=base+'tienda.html?t='+t,admin=base+'admin.html?t='+t;
+    var m='Hola, ya está lista la app de su tienda '+($('n').value||t)+'.\n\n'+
+      'Link para sus clientes:\n'+store+'\n\n'+
+      'Su panel para cambiar precios, subir fotos y marcar agotados:\n'+admin+'\n'+
+      'Código: '+t+'\nPIN: '+pin+'\n\n'+
+      'No le dé el PIN a nadie. Desde el panel también imprime el cartel con QR para la puerta.\n\nVibras Positivas HM · 311 770 0431';
+    $('msg').textContent=m;
+    $('mandar').href='https://wa.me/'+(w||'')+'?text='+encodeURIComponent(m);
+    $('abrirAdmin').href=admin;
+    $('res').classList.add('on');
+    toast(reset?T('PIN reiniciado','PIN reset'):T('Tienda creada','Store created'));
+    $('pin').value=newPin();
+  }).catch(function(e){$('err').textContent=e.message;}).then(function(){$('crear').disabled=false;});
+};
+
+$('listar').onclick=function(){
+  TAD.api('tiendas',{key:$('k').value}).then(function(j){
+    if(!j.tiendas.length){$('lista').innerHTML='<p class="hint" style="margin-top:10px">'+T('Aún no hay tiendas.','No stores yet.')+'</p>';return;}
+    $('lista').innerHTML=j.tiendas.map(function(s){
+      var d=s.updated?new Date(s.updated).toLocaleString('es-CO',{timeZone:'America/Bogota',dateStyle:'short',timeStyle:'short'}):'';
+      return '<div class="t-item"><div><b>'+esc(s.n||s.t)+'</b><small>'+esc(s.t)+' · '+s.productos+' '+T('productos','products')+' · '+esc(d)+'</small></div>'+
+        '<a href="tienda.html?t='+encodeURIComponent(s.t)+'" target="_blank" rel="noopener">'+T('Ver','View')+'</a>'+
+        '<a href="admin.html?t='+encodeURIComponent(s.t)+'" target="_blank" rel="noopener">Panel</a></div>';
+    }).join('');
+  }).catch(function(e){toast(e.message);});
+};
+})();
+</script>
+</body>
+</html>

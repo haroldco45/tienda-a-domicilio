@@ -158,6 +158,7 @@
       <label><input type="radio" name="pago" value="Efectivo contra entrega" checked><span data-en="Cash on delivery">Efectivo al recibir</span></label>
       <label><input type="radio" name="pago" value="Transferencia (Nequi / Daviplata / banco)"><span data-en="Bank transfer">Transferencia</span></label>
     </div>
+    <div class="aviso" id="boxPay" hidden></div>
     <div id="boxCambio">
       <label for="fCambio" data-en="Paying with a bill of… (for change)">¿Con cuánto pagas? (para llevarte las vueltas)</label>
       <input id="fCambio" class="inp" inputmode="numeric" placeholder="Ej: 50.000" data-ph-en="E.g. 50,000">
@@ -188,29 +189,21 @@ var T=TAD.t, cop=TAD.cop, esc=TAD.esc;
 
 /* ---------- Tienda de demostración ---------- */
 var DEMO_CFG={n:'Tienda Doña Rosa',w:TAD.HAROLD_WA,d:3000,m:20000,z:'hasta 10 cuadras',h:'Todos los días 6 a. m. – 9 p. m.',b:'Caucasia, Antioquia',r:1,demo:1};
-var DEMO=[
-['Granos y despensa','Arroz 1 kg',4500],['Granos y despensa','Frijol rojo 500 g',6800],['Granos y despensa','Lenteja 500 g',3900],
-['Granos y despensa','Azúcar 1 kg',4600],['Granos y despensa','Panela 500 g',3200],['Granos y despensa','Sal 1 kg',1800],
-['Granos y despensa','Pasta espagueti 250 g',2300],['Granos y despensa','Harina para arepa 1 kg',4900],['Granos y despensa','Aceite 1 L',9500],
-['Lácteos y huevos','Leche entera 1 L',4200],['Lácteos y huevos','Huevos (cubeta de 30)',16000],['Lácteos y huevos','Queso costeño 500 g',11000],
-['Lácteos y huevos','Mantequilla 125 g',3500],
-['Bebidas y desayuno','Gaseosa 1,5 L',4500],['Bebidas y desayuno','Agua 600 ml',1500],['Bebidas y desayuno','Café molido 250 g',9800],
-['Bebidas y desayuno','Chocolate de mesa 250 g',5800],['Bebidas y desayuno','Pan tajado',5500],['Bebidas y desayuno','Arepas (paquete x5)',3500],
-['Frutas y verduras','Plátano verde (unidad)',1200],['Frutas y verduras','Papa (libra)',1500],['Frutas y verduras','Tomate (libra)',2200],
-['Frutas y verduras','Cebolla cabezona (libra)',2000],['Frutas y verduras','Yuca (libra)',1400],['Frutas y verduras','Limón (libra)',2500],
-['Aseo','Jabón en barra',2800],['Aseo','Papel higiénico x4',6500],['Aseo','Detergente en polvo 500 g',5200]
-].map(function(r,i){return{id:'d'+i,cat:r[0],name:r[1],price:r[2],photo:'',code:'',ok:true};});
+var DEMO=TAD.DEMO_PRODUCTS;
 
 /* ---------- Configuración ---------- */
 var params=new URLSearchParams(location.search);
-var cfg=params.get('t')?TAD.decodeCfg(params.get('t')):null;
-var isDemo=!cfg||!cfg.w;
-if(isDemo) cfg=DEMO_CFG;
-var STORE_KEY='tad_'+(cfg.w||'demo');
+var slug=(params.get('t')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+var isDemo=!slug;
+var cfg=DEMO_CFG;
+var STORE_KEY='tad_'+(slug||'demo');
 var products=[], cart={}, activeCat='*';
-
-document.title=cfg.n+' · '+T('Pedidos a domicilio','Home delivery');
-['tbName','heroName','ftName'].forEach(function(id){document.getElementById(id).textContent=cfg.n;});
+function applyCfg(){
+  document.title=cfg.n+' · '+T('Pedidos a domicilio','Home delivery');
+  ['tbName','heroName','ftName'].forEach(function(id){document.getElementById(id).textContent=cfg.n;});
+  document.getElementById('lblRecoger').style.display=cfg.r?'':'none';
+  renderInfo();
+}
 if(isDemo) document.getElementById('demoBand').hidden=false;
 
 function renderInfo(){
@@ -222,24 +215,20 @@ function renderInfo(){
   if(cfg.z) a.push(T('Llevamos ','We deliver ')+cfg.z);
   document.getElementById('infoRow').innerHTML=a.map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
 }
-if(!cfg.r) document.getElementById('lblRecoger').style.display='none';
 
 /* ---------- Cargar catálogo ---------- */
 function loadCatalog(){
-  if(isDemo){products=DEMO;return Promise.resolve();}
-  var url=TAD.sheetCsvUrl(cfg.s);
-  return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();})
-    .then(function(txt){
-      var p=TAD.rowsToProducts(TAD.parseCSV(txt));
-      if(!p.length) throw 0;
-      products=p;
-      try{localStorage.setItem(STORE_KEY+'_cat',JSON.stringify(p));}catch(e){}
-    }).catch(function(){
-      try{products=JSON.parse(localStorage.getItem(STORE_KEY+'_cat')||'[]');}catch(e){products=[];}
-      if(products.length) toast(T('Sin conexión: mostrando la última lista guardada','Offline: showing the last saved list'));
-    });
+  if(isDemo){products=DEMO;applyCfg();return Promise.resolve();}
+  return TAD.api('tienda?t='+encodeURIComponent(slug)).then(function(j){
+    cfg=j.cfg;products=TAD.withPhotos(slug,j.products);
+    try{localStorage.setItem(STORE_KEY+'_cat',JSON.stringify({cfg:cfg,products:products}));}catch(e){}
+    applyCfg();
+  }).catch(function(){
+    var c=null;try{c=JSON.parse(localStorage.getItem(STORE_KEY+'_cat')||'null');}catch(e){}
+    if(c&&c.products){cfg=c.cfg;products=c.products;applyCfg();toast(T('Sin conexión: mostrando la última lista guardada','Offline: showing the last saved list'));}
+    else{cfg={n:T('Tienda no encontrada','Store not found'),r:0};applyCfg();}
+  });
 }
-
 /* ---------- Pintar ---------- */
 function cats(){var s=[];products.forEach(function(p){if(s.indexOf(p.cat)<0)s.push(p.cat);});return s;}
 function renderChips(){
@@ -343,7 +332,11 @@ function renderSheet(){
   if(entrega()==='dom'&&cfg.m>0&&sub<cfg.m){
     av.hidden=false;av.textContent=T('Para domicilio el pedido mínimo es de '+cop(cfg.m)+'. Te faltan '+cop(cfg.m-sub)+'.','Minimum order for delivery is '+cop(cfg.m)+'. You need '+cop(cfg.m-sub)+' more.');
   } else av.hidden=true;
-  document.getElementById('boxCambio').style.display=document.querySelector('input[name=pago]:checked').value.indexOf('Efectivo')===0?'':'none';
+  var efectivo=document.querySelector('input[name=pago]:checked').value.indexOf('Efectivo')===0;
+  document.getElementById('boxCambio').style.display=efectivo?'':'none';
+  var bp=document.getElementById('boxPay');
+  bp.hidden=efectivo||!cfg.pay;
+  if(cfg.pay) bp.textContent=T('Transfiere a: ','Transfer to: ')+cfg.pay+T('. Manda el comprobante por WhatsApp.','. Send the receipt by WhatsApp.');
 }
 document.getElementById('cartbar').onclick=function(){renderSheet();document.getElementById('sheet').classList.add('on');};
 document.getElementById('cerrar').onclick=function(){document.getElementById('sheet').classList.remove('on');};
@@ -396,7 +389,6 @@ document.getElementById('btnInstalar').onclick=function(){if(deferred){deferred.
 /* ---------- Arranque ---------- */
 document.getElementById('q').addEventListener('input',renderList);
 document.addEventListener('tad:lang',function(){renderInfo();renderChips();renderList();updateBar();});
-renderInfo();
 loadCatalog().then(function(){
   try{cart=JSON.parse(localStorage.getItem(STORE_KEY+'_cart')||'{}');}catch(e){cart={};}
   for(var k in cart){if(!byId(k))delete cart[k];}
