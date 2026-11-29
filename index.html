@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu Tienda a Domicilio · La app de pedidos para tiendas de barrio · Vibras Positivas HM</title>
+<meta name="description" content="Tus clientes abren un link o escanean un QR, ven tus productos con foto y precio, arman el pedido y te llega a tu WhatsApp con el total y la dirección. Tú se lo llevas.">
+<meta name="theme-color" content="#D7261E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vibras Positivas HM">
+<meta property="og:title" content="Tus clientes ya no quieren salir. Que te pidan desde la casa.">
+<meta property="og:description" content="La app de pedidos para tiendas de barrio: productos con foto y precio, pedido directo a tu WhatsApp, cartel con QR y kit de domicilios.">
+<meta property="og:url" content="https://tienda-a-domicilio.netlify.app/">
+<meta property="og:image" content="https://tienda-a-domicilio.netlify.app/og-tienda.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tienda-a-domicilio.netlify.app/og-tienda.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.hero{background:radial-gradient(circle at 85% 15%,rgba(255,194,26,.45),transparent 40%),linear-gradient(135deg,var(--rojo2),var(--rojo) 45%,var(--naranja));color:#fff;padding:40px 0 0;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2rem,6.4vw,3.6rem);margin:10px 0 14px}
+.hero h1 em{font-style:normal;color:var(--amarillo)}
+.hero p.big{font-size:1.12rem;font-weight:700;opacity:.95;max-width:560px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
+.hero .chk{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:36px}
+.hero .chk span{background:rgba(0,0,0,.2);padding:7px 12px;border-radius:10px;font-weight:800;font-size:.85rem}
+.phone{width:300px;max-width:82vw;height:560px;margin:0 auto -60px;border-radius:38px 38px 0 0;background:#1A0F0B;padding:12px 12px 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);position:relative;animation:rise 1s cubic-bezier(.2,1,.4,1) both}
+@keyframes rise{from{transform:translateY(80px);opacity:0}}
+.phone:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#1A0F0B;border-radius:0 0 14px 14px;z-index:2}
+.phone iframe{width:100%;height:100%;border:0;border-radius:28px 28px 0 0;background:#fff}
+.strip{overflow:hidden;background:#fff;padding:16px 0;border-bottom:1px solid var(--linea)}
+.strip .rail{display:flex;gap:12px;width:max-content;animation:rail 40s linear infinite}
+.strip:hover .rail{animation-play-state:paused}
+@keyframes rail{to{transform:translateX(-50%)}}
+.strip .ph{width:130px;height:130px;border-radius:16px;flex:none}
+.dolor{background:#fff;border-radius:18px;padding:18px;border-left:6px solid var(--naranja);box-shadow:var(--sombra);font-weight:800}
+.dolor small{display:block;color:var(--gris);font-weight:700;margin-top:6px}
+.sol{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.sol div{background:#fff;border-radius:18px;padding:18px;box-shadow:var(--sombra);transition:transform .25s}
+.sol div:hover{transform:translateY(-4px)}
+.sol small{color:var(--rojo);font-weight:900;text-transform:uppercase;font-size:.75rem;letter-spacing:.06em}
+.sol h3{font-size:1.15rem;margin:6px 0}
+.sol p{color:var(--gris);font-weight:700}
+.dark{background:var(--tinta);color:#fff}
+.dark .lead{color:#E3D3C8}
+.pasos{counter-reset:p;display:grid;gap:12px}
+.pasos li{list-style:none;counter-increment:p;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:14px;padding:14px;font-weight:800}
+.pasos li:before{content:counter(p);flex:none;width:36px;height:36px;border-radius:11px;background:var(--amarillo);color:var(--tinta);display:flex;align-items:center;justify-content:center;font-family:'Archivo Black'}
+.wa{background:#E7FFDB;color:#123;border-radius:16px 16px 16px 4px;padding:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;white-space:pre-line;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);max-width:380px;animation:float2 6s ease-in-out infinite}
+@keyframes float2{50%{transform:translateY(-8px)}}
+.wa b{font-family:'Nunito'}
+.recibes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.recibes article{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--sombra)}
+.recibes .ph{height:150px}
+.recibes .bd{padding:16px}
+.recibes h3{font-size:1.1rem;margin-bottom:6px}
+.recibes p{color:var(--gris);font-weight:700;font-size:.95rem}
+.precio{background:linear-gradient(135deg,var(--amarillo),var(--naranja));border-radius:26px;padding:28px;text-align:center;box-shadow:var(--sombra)}
+.precio h2{font-size:clamp(1.6rem,5vw,2.3rem)}
+.precio .valor{font-family:'Archivo Black';font-size:clamp(2.4rem,9vw,3.6rem);color:var(--rojo2);margin:8px 0}
+.faq details{background:#fff;border-radius:14px;padding:14px 16px;margin-top:10px;box-shadow:0 6px 16px -12px rgba(0,0,0,.4)}
+.faq summary{font-weight:900;cursor:pointer}
+.faq p{margin-top:8px;color:var(--gris);font-weight:700}
+.float-wa{position:fixed;right:14px;bottom:14px;z-index:45;padding:14px 18px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#"><b>Tu Tienda a Domicilio</b><small>Vibras Positivas HM</small></a>
+    <nav class="nav"><a href="tienda.html" data-en="Demo">Demo</a><a href="armar.html" data-en="Build it">Armar</a><a href="calculadora.html" data-en="Calculator">Calculadora</a></nav>
+    <button class="lang-btn" type="button">EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker" data-en="For neighborhood stores and mini-markets">Para tiendas de barrio, misceláneas y minimercados</span>
+      <h1 data-en="Your customers don't want to go out. <em>Let them order from home.</em>">Tus clientes ya no quieren salir. <em>Que te pidan desde la casa.</em></h1>
+      <p class="big" data-en="They open a link or scan a QR, see your products with photo and price, build their order and it arrives on your WhatsApp with the total and the address. You deliver it.">Abren un link o escanean un QR, ven tus productos con foto y precio, arman el pedido y te llega a tu WhatsApp con el total y la dirección. Tú se lo llevas.</p>
+      <div class="btns">
+        <a class="btn btn-main pulse" id="ctaHero" target="_blank" rel="noopener" data-en="I want my store's app">Quiero la app de mi tienda</a>
+        <a class="btn btn-claro" href="tienda.html" data-en="Try the demo">Probar la demo</a>
+      </div>
+      <div class="chk">
+        <span data-en="No Play Store">Sin Play Store</span><span data-en="No monthly fee">Sin mensualidad</span><span data-en="Made from your phone">Desde el celular</span><span data-en="Pay as always: cash or transfer">Pago como siempre: efectivo o transferencia</span>
+      </div>
+    </div>
+    <div class="phone"><iframe src="tienda.html" title="Demo de la app" loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<div class="ticker"><span id="tick">Pide desde tu casa · Productos con foto y precio · El pedido llega a tu WhatsApp con el total · Cartel con QR para la puerta · Calculadora de precios · Hecho en Caucasia por Vibras Positivas HM · </span></div>
+
+<div class="strip" aria-hidden="true"><div class="rail" id="rail"></div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="kicker" data-en="Sound familiar?">¿Te pasa esto?</span>
+    <h2 data-en="The day goes by answering «how much is the oil?»">Se te va el día contestando «¿a cómo el aceite?»</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="dolor reveal" data-en="Customers don't want to come and ask you to bring it.<small>And you end up writing everything on a piece of paper.</small>">Los clientes ya no quieren venir y te piden que se lo lleves.<small>Y terminas anotando todo en un papelito.</small></div>
+      <div class="dolor reveal" data-en="Loose WhatsApp messages all morning.<small>«Do you have milk?», «how much are eggs?»… one by one.</small>">Mensajes sueltos por WhatsApp toda la mañana.<small>«¿Tienes leche?», «¿a cómo los huevos?»… uno por uno.</small></div>
+      <div class="dolor reveal" data-en="You set prices by eye.<small>The supplier raises prices and you fall behind.</small>">Pones los precios a ojo.<small>Te sube el proveedor y te quedas atrás.</small></div>
+      <div class="dolor reveal" data-en="A chain supermarket opened nearby.<small>And it feels like you can't compete.</small>">Abrieron un súper de cadena cerca.<small>Y sientes que no puedes competir.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap grid g2" style="align-items:center">
+    <div>
+      <span class="kicker" data-en="How your customer uses it">Así la usa tu cliente</span>
+      <h2 data-en="Four taps and the order is yours">Cuatro toques y el pedido es tuyo</h2>
+      <ol class="pasos" style="margin-top:18px">
+        <li class="reveal" data-en="Scans the QR on your door or opens the link you sent.">Escanea el QR de tu puerta o abre el link que le mandaste.</li>
+        <li class="reveal" data-en="Sees your products with photo and price and taps «Add».">Ve tus productos con foto y precio y toca «Agregar».</li>
+        <li class="reveal" data-en="Writes name, address and how they'll pay.">Pone su nombre, dirección y cómo va a pagar.</li>
+        <li class="reveal" data-en="Taps «Send» and it arrives on your WhatsApp, already added up.">Toca «Enviar» y te llega a tu WhatsApp, ya sumado.</li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <p style="font-weight:900;margin-bottom:10px;color:var(--amarillo)" data-en="This is what reaches your WhatsApp:">Así te llega a tu WhatsApp:</p>
+      <div class="wa"><b>Pedido para Tienda Doña Rosa</b>
+
+1 × Aceite 1 L · $9.500
+2 × Gaseosa 1,5 L · $9.000
+1 × Huevos (cubeta de 30) · $16.000
+1 × Arroz 1 kg · $4.500
+
+Productos: $39.000
+Domicilio: $3.000
+<b>Total: $42.000</b>
+
+Cliente: Marta Gómez
+Dirección: Calle 45 # 12-30
+Pago: Efectivo contra entrega · paga con $50.000</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="kicker" data-en="What you get">Lo que recibes</span>
+    <h2 data-en="Everything to start delivering this week">Todo para empezar a hacer domicilios esta semana</h2>
+    <div class="recibes" style="margin-top:20px">
+      <article class="reveal"><div class="ph" data-wiki="Tienda_de_conveniencia"><img alt=""><div class="ini">APP</div></div><div class="bd"><h3 data-en="Your store's app">La app de tu tienda</h3><p data-en="Products with photo and price, search, categories, cart and the order to your WhatsApp with total and delivery fee.">Productos con foto y precio, buscador, categorías, carrito y el pedido a tu WhatsApp con total y domicilio.</p></div></article>
+      <article class="reveal"><div class="ph" data-wiki="Código_QR"><img alt=""><div class="ini">QR</div></div><div class="bd"><h3 data-en="Sign with QR">Cartel con QR</h3><p data-en="«Scan and order from home», ready to print for the door and the counter.">«Escanea y pide desde tu casa», listo para imprimir para la puerta y la caja.</p></div></article>
+      <article class="reveal"><div class="ph" data-wiki="Motocicleta"><img alt=""><div class="ini">KIT</div></div><div class="bd"><h3 data-en="Delivery kit">Kit de domicilios</h3><p data-en="Message to announce it to your customers, ready replies and the rule of how far to deliver.">Mensaje para avisar a tus clientes, respuestas listas y la regla de hasta dónde llevar.</p></div></article>
+      <article class="reveal"><div class="ph" data-wiki="Calculadora"><img alt=""><div class="ini">$</div></div><div class="bd"><h3 data-en="Price calculator">Calculadora de precios</h3><p data-en="Type the new cost and in seconds you know how much to sell for. It also tells you the minimum order for delivery.">Pones el costo nuevo y en segundos sabes a cuánto vender. También te dice el pedido mínimo para el domicilio.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    <span class="kicker" data-en="Against the chain supermarket">Contra el súper de cadena</span>
+    <h2 data-en="Win where the chain can't">Gánale donde la cadena no puede</h2>
+    <div class="sol" style="margin-top:20px">
+      <div class="reveal"><small data-en="They know you">Te conocen</small><h3 data-en="You know their name">Sabes cómo se llaman</h3><p data-en="The supermarket doesn't know that Doña Marta takes lactose-free milk. You do.">El súper no sabe que doña Marta lleva la leche deslactosada. Tú sí.</p></div>
+      <div class="reveal"><small data-en="To the door">A la puerta</small><h3 data-en="You bring it">Tú se lo llevas</h3><p data-en="No lines, no bus fare, no carrying bags. That is worth more than a few pesos.">Sin filas, sin pasaje, sin cargar bolsas. Eso vale más que unos pesos.</p></div>
+      <div class="reveal"><small data-en="Fast">Rápido</small><h3 data-en="Ten blocks, ten minutes">Diez cuadras, diez minutos</h3><p data-en="You are around the corner. The chain is across town.">Tú estás a la vuelta. La cadena está al otro lado del pueblo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="precio reveal">
+      <span class="kicker" style="background:#fff" data-en="One single payment">Un solo pago</span>
+      <h2 data-en="We set up your store's app">Te dejamos lista la app de tu tienda</h2>
+      <div class="valor" id="precio"></div>
+      <p style="font-weight:800;max-width:560px;margin:0 auto" data-en="We load your products, give you the link, the QR sign and the delivery kit. No monthly fee: the sheet and the app run on free tools.">Te cargamos tus productos, te damos el link, el cartel con QR y el kit de domicilios. Sin mensualidad: la planilla y la app funcionan con herramientas gratuitas.</p>
+      <div class="btns" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px">
+        <a class="btn btn-rojo" id="ctaPrecio" target="_blank" rel="noopener" data-en="Yes, I want my store's app">Sí, quiero la app de mi tienda</a>
+        <a class="btn btn-claro" href="armar.html" data-en="I'll build it myself">La armo yo mismo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-en="Questions">Preguntas</h2>
+    <details><summary data-en="Is it a Play Store app?">¿Es una app de Play Store?</summary><p data-en="No. It is a link that is saved as an icon on the phone. Your customers don't download anything heavy.">No. Es un link que se guarda como ícono en el celular. Tus clientes no descargan nada pesado.</p></details>
+    <details><summary data-en="Do I need a computer?">¿Necesito computador?</summary><p data-en="No. Everything is done from the phone, with your Gmail.">No. Todo se hace desde el celular, con tu Gmail.</p></details>
+    <details><summary data-en="Does it charge cards?">¿La app cobra con tarjeta?</summary><p data-en="No. Customers pay as always: cash on delivery or transfer (Nequi, Daviplata, bank).">No. El cliente paga como siempre: efectivo al recibir o transferencia (Nequi, Daviplata, banco).</p></details>
+    <details><summary data-en="How do I change a price?">¿Cómo cambio un precio?</summary><p data-en="In your Google sheet, like in your notebook. The app shows the new price the next time it is opened.">En tu planilla de Google, como en tu cuaderno. La app muestra el precio nuevo la próxima vez que la abran.</p></details>
+    <details><summary data-en="What about the product photos?">¿Y las fotos de los productos?</summary><p data-en="You can paste your own photo. If you write the barcode, the real package photo appears by itself; if not, a photo is found by the product name.">Puedes pegar tu propia foto. Si escribes el código de barras aparece sola la foto real del empaque; si no, se busca una foto por el nombre del producto.</p></details>
+    <details><summary data-en="Is there a monthly fee?">¿Tengo que pagar algo cada mes?</summary><p data-en="No. The app works with free tools (Google Sheets and WhatsApp).">No. La app funciona con herramientas gratuitas (Google Sheets y WhatsApp).</p></details>
+  </div>
+</section>
+
+<a class="btn btn-verde float-wa no-print" id="ctaFloat" target="_blank" rel="noopener">WhatsApp</a>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Tu Tienda a Domicilio</b> · <span data-en="a Vibras Positivas HM product">un producto de Vibras Positivas HM</span> · Caucasia, Antioquia · WhatsApp 311 770 0431</p>
+    <p style="margin-top:10px;opacity:.75" data-en="Results depend on each store's work. The store app is a web page built with free tools; it is not published in app stores and does not process payments. Google, WhatsApp, Open Food Facts and Wikipedia are trademarks of their owners and are not associated with this product. Photos: Wikipedia / Wikimedia Commons and Open Food Facts (Creative Commons).">Los resultados dependen del trabajo de cada tienda. La app de la tienda es una página web hecha con herramientas gratuitas; no se publica en tiendas de aplicaciones ni procesa pagos. Google, WhatsApp, Open Food Facts y Wikipedia son marcas de sus dueños y no están asociadas a este producto. Fotos: Wikipedia / Wikimedia Commons y Open Food Facts (Creative Commons).</p>
+  </div>
+</footer>
+
+<script src="common.js"></script>
+<script>
+(function(){
+'use strict';
+var T=TAD.t;
+/* Precio: escríbelo aquí, por ejemplo '$69.900'. Vacío = "Pregunta el precio". */
+var PRECIO='';
+
+function wa(msg){return 'https://wa.me/'+TAD.HAROLD_WA+'?text='+encodeURIComponent(msg);}
+function setCtas(){
+  var m=T('Hola Harold, quiero la app de pedidos para mi tienda (Tu Tienda a Domicilio).','Hi Harold, I want the ordering app for my store (Tu Tienda a Domicilio).');
+  ['ctaHero','ctaPrecio','ctaFloat'].forEach(function(id){document.getElementById(id).href=wa(m);});
+  document.getElementById('precio').textContent=PRECIO||T('Pregunta el precio','Ask for the price');
+  document.getElementById('tick').textContent=T(
+    'Pide desde tu casa · Productos con foto y precio · El pedido llega a tu WhatsApp con el total · Cartel con QR para la puerta · Calculadora de precios · Hecho en Caucasia por Vibras Positivas HM · ',
+    'Order from home · Products with photo and price · The order reaches your WhatsApp with the total · QR sign for the door · Price calculator · Made in Caucasia by Vibras Positivas HM · ');
+}
+
+/* Fotos reales de productos (Wikipedia) en movimiento */
+var FOTOS=['Arroz','Huevo_(alimento)','Panela','Café_(bebida)','Plátano_macho','Leche','Arepa','Queso_costeño','Solanum_tuberosum','Pan','Phaseolus_vulgaris','Solanum_lycopersicum','Manihot_esculenta','Chocolate'];
+var rail=document.getElementById('rail');
+var html='';for(var k=0;k<2;k++)FOTOS.forEach(function(f){html+='<div class="ph" data-wiki="'+f+'"><img alt=""><div class="ini"></div></div>';});
+rail.innerHTML=html;
+document.querySelectorAll('[data-wiki]').forEach(function(box){
+  var img=box.querySelector('img');
+  TAD.wikiPhoto(box.getAttribute('data-wiki')).then(function(u){
+    if(!u)return;img.onload=function(){img.classList.add('ok');};img.src=u;
+  });
+});
+
+/* Aparecer al hacer scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4)*90+'ms';io.observe(el);});
+
+document.addEventListener('tad:lang',setCtas);
+setCtas();
+})();
+</script>
+</body>
+</html>

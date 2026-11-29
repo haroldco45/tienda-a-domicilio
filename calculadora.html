@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de precios para tiendas · Vibras Positivas HM</title>
+<meta name="description" content="Pones lo que te costó y en segundos sabes a cuánto vender. También calcula el pedido mínimo para que el domicilio te salga a cuenta.">
+<meta name="theme-color" content="#D7261E">
+<meta property="og:title" content="¿Te subió el proveedor? Calcula a cuánto vender">
+<meta property="og:description" content="Calculadora de precios y de domicilios para tiendas de barrio.">
+<meta property="og:image" content="https://tienda-a-domicilio.netlify.app/og-tienda.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.head{background:linear-gradient(135deg,var(--rojo2),var(--rojo) 45%,var(--naranja));color:#fff;padding:30px 0 70px}
+.head h1{font-size:clamp(1.7rem,6vw,2.5rem)}
+.head p{opacity:.92;font-weight:700;margin-top:8px}
+.up{margin-top:-50px;position:relative}
+.costo{font-family:'Archivo Black';font-size:2rem;text-align:center;padding:14px}
+.precios{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media(max-width:560px){.precios{grid-template-columns:1fr}}
+.pc{border-radius:16px;padding:16px;text-align:center;color:#fff;transition:transform .25s}
+.pc:hover{transform:translateY(-4px)}
+.pc small{font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem;opacity:.9}
+.pc b{display:block;font-family:'Archivo Black';font-size:2rem;margin:4px 0}
+.pc span{font-weight:800;font-size:.9rem}
+.pc.a{background:linear-gradient(135deg,#8B6A55,#6E5F57)}
+.pc.b{background:linear-gradient(135deg,var(--naranja),var(--rojo));transform:scale(1.04);box-shadow:var(--sombra)}
+.pc.c{background:linear-gradient(135deg,#2B7A4B,var(--verde))}
+.flash{animation:flash .5s}
+@keyframes flash{40%{transform:scale(1.07)}}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.row3{grid-template-columns:1fr}}
+.res{background:var(--crema);border-radius:14px;padding:14px;margin-top:14px;font-weight:800}
+.res b{font-family:'Archivo Black';color:var(--rojo);font-size:1.25rem}
+details{margin-top:12px}
+summary{font-weight:900;cursor:pointer;color:var(--rojo)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Tu Tienda a Domicilio</b><small data-en="Price calculator">Calculadora de precios</small></a>
+    <nav class="nav"><a href="tienda.html" data-en="Demo">Ver demo</a><a href="armar.html" data-en="Build my app">Armar mi app</a></nav>
+    <button class="lang-btn" type="button">EN</button>
+  </div>
+</header>
+<section class="head">
+  <div class="wrap">
+    <span class="kicker" data-en="Did your supplier raise prices?">¿Te subió el proveedor?</span>
+    <h1 data-en="How much should I sell it for?">¿A cuánto lo vendo?</h1>
+    <p data-en="Type what it cost you. You get three prices and how much you keep with each.">Pon lo que te costó. Te salen tres precios y cuánto te queda con cada uno.</p>
+  </div>
+</section>
+
+<main class="wrap" style="padding-bottom:40px">
+  <div class="card up">
+    <div class="row3">
+      <div><label for="cCaja" data-en="Cost of the box or bundle">Lo que te costó la caja o paca</label><input id="cCaja" class="inp" inputmode="numeric" placeholder="96000"></div>
+      <div><label for="cUni" data-en="Units it brings">Unidades que trae</label><input id="cUni" class="inp" inputmode="numeric" placeholder="12"></div>
+      <div><label for="cCosto" data-en="Or the cost of one unit">O el costo de una unidad</label><input id="cCosto" class="inp" inputmode="numeric" placeholder="8000" value="8000"></div>
+    </div>
+    <div class="costo" id="costoTx"></div>
+    <div class="precios">
+      <div class="pc a" id="pA"><small data-en="Minimum">Mínimo</small><b>$0</b><span></span></div>
+      <div class="pc b" id="pB"><small data-en="Recommended">Recomendado</small><b>$0</b><span></span></div>
+      <div class="pc c" id="pC"><small data-en="Highest">Más alto</small><b>$0</b><span></span></div>
+    </div>
+    <label for="cSuper" data-en="Price at the chain supermarket (optional)">Precio en el súper de cadena (opcional)</label>
+    <input id="cSuper" class="inp" inputmode="numeric" placeholder="10500">
+    <p class="hint" id="superTx"></p>
+    <details>
+      <summary data-en="Change the percentages">Cambiar los porcentajes</summary>
+      <div class="row3">
+        <div><label for="mA" data-en="Minimum %">Mínimo %</label><input id="mA" class="inp" inputmode="numeric" value="15"></div>
+        <div><label for="mB" data-en="Recommended %">Recomendado %</label><input id="mB" class="inp" inputmode="numeric" value="25"></div>
+        <div><label for="mC" data-en="Highest %">Más alto %</label><input id="mC" class="inp" inputmode="numeric" value="40"></div>
+      </div>
+      <p class="hint" data-en="Percentage over cost. Prices are rounded up to the next $100 so you never give change in coins.">Porcentaje sobre el costo. Los precios se redondean hacia arriba a los $100 siguientes para no dar vueltas en monedas.</p>
+    </details>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <span class="kicker" data-en="Delivery">Domicilios</span>
+    <h2 style="font-size:1.5rem" data-en="Is the trip worth it?">¿Te sale a cuenta el viaje?</h2>
+    <div class="row3">
+      <div><label for="dPago" data-en="What the trip costs you">Lo que te cuesta el viaje</label><input id="dPago" class="inp" inputmode="numeric" value="4000"></div>
+      <div><label for="dCobro" data-en="What you charge for delivery">Lo que cobras de domicilio</label><input id="dCobro" class="inp" inputmode="numeric" value="2000"></div>
+      <div><label for="dMarg" data-en="Your average margin %">Tu ganancia promedio %</label><input id="dMarg" class="inp" inputmode="numeric" value="20"></div>
+    </div>
+    <div class="res" id="dRes"></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><p><b>Tu Tienda a Domicilio</b> · Vibras Positivas HM · WhatsApp 311 770 0431</p><p style="margin-top:6px;opacity:.75" data-en="Approximate figures. They do not replace your accountant.">Cuentas aproximadas. No reemplazan a tu contador.</p></div></footer>
+<script src="common.js"></script>
+<script>
+(function(){
+'use strict';
+var T=TAD.t,cop=TAD.cop,n=TAD.num,$=function(id){return document.getElementById(id);};
+function up100(x){return Math.ceil(x/100)*100;}
+function calc(){
+  var caja=n($('cCaja').value),uni=n($('cUni').value);
+  if(caja>0&&uni>0){$('cCosto').value=Math.round(caja/uni);}
+  var c=n($('cCosto').value);
+  $('costoTx').textContent=c?T('Costo por unidad: ','Unit cost: ')+cop(c):T('Escribe el costo','Type the cost');
+  [['pA','mA'],['pB','mB'],['pC','mC']].forEach(function(x){
+    var p=up100(c*(1+n($(x[1]).value)/100)),el=$(x[0]);
+    var b=el.querySelector('b'),old=b.textContent;
+    b.textContent=cop(p);
+    el.querySelector('span').textContent=T('Te quedan ','You keep ')+cop(p-c);
+    if(old!==b.textContent){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
+  });
+  var s=n($('cSuper').value),rec=up100(c*(1+n($('mB').value)/100));
+  $('superTx').textContent=!s?'':(rec<=s?T('Tu precio recomendado está igual o por debajo del súper. Puedes cobrarlo sin miedo.','Your recommended price is at or below the supermarket. Charge it confidently.')
+    :T('Quedas '+cop(rec-s)+' por encima del súper. Compénsalo con el domicilio a la puerta y el trato, o usa el precio mínimo.','You are '+cop(rec-s)+' above the supermarket. Make up for it with door delivery and service, or use the minimum price.'));
+  var pago=n($('dPago').value),cobro=n($('dCobro').value),m=n($('dMarg').value)/100;
+  var falta=Math.max(pago-cobro,0);
+  var min=m>0?up100(falta/m):0;
+  $('dRes').innerHTML=falta===0?T('El domicilio que cobras ya paga el viaje. Cualquier pedido te sirve.','Your delivery fee already pays for the trip. Any order works.')
+    :T('Pon un pedido mínimo de <b>'+cop(min)+'</b>. Con eso la ganancia del pedido cubre los '+cop(falta)+' que pone tu bolsillo en cada viaje.',
+       'Set a minimum order of <b>'+cop(min)+'</b>. That way the order profit covers the '+cop(falta)+' you pay per trip.');
+}
+['cCaja','cUni','cCosto','cSuper','mA','mB','mC','dPago','dCobro','dMarg'].forEach(function(id){$(id).addEventListener('input',function(){if(id==='cCosto'){$('cCaja').value='';$('cUni').value='';}calc();});});
+document.addEventListener('tad:lang',calc);
+calc();
+})();
+</script>
+</body>
+</html>
